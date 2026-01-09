@@ -4,10 +4,12 @@ class BankAccount:
     def __init__ (
         self,
         id: int | str,
+        owner: str,
         balance: int | float = 0
     ):
         self.validate_balance(balance)
         self.balance = balance
+        self.owner = owner
         self.id = id
         self.after_account_create()
 
@@ -39,11 +41,11 @@ class BankAccount:
         other_account.balance += amount
 
     def info(self) -> str:
-        return f"id: {self.id}\t balance: {self.balance}$"
+        return f"id: {self.id}\towner: {self.owner}\tbalance: {self.balance}$"
 
-acc1 = BankAccount(id=1, balance=200)
-acc2 = BankAccount(id=2, balance=100)
-acc3 = BankAccount(id=3)
+acc1 = BankAccount(id=1, owner = 'a', balance=200)
+acc2 = BankAccount(id=2, owner = 'b', balance=100)
+acc3 = BankAccount(id=3, owner = 'c',)
 
 print("#"*22)
 print("base values\n")
@@ -90,4 +92,7 @@ print("#"*22)
 print("\n"*2)
 
 
-
+acc1.transfer_to(acc3,200)
+print(acc1.info())
+print(acc2.info())
+print(acc3.info())
